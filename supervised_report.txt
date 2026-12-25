@@ -1,0 +1,77 @@
+============================================================
+SUPERVISED ATTACKER CLASSIFIER — RESULTS
+============================================================
+Sessions: 70189   Train: 56151   Test: 14038
+Classes : 6  -> ['Malware droppers', 'Persistent brute-forcers', 'Post-login command runners', 'Pure scanners / probers', 'SSH credential-spray bots', 'Telnet credential-spray bots']
+
+Random Forest:
+  Accuracy (test)      : 1.0000
+  Macro F1 (test)      : 1.0000
+  Weighted F1 (test)   : 1.0000
+  5-fold CV accuracy   : 1.0000 +/- 0.0001
+Decision Tree accuracy : 0.9998  (depth 4, for readable rules)
+
+Per-class report (precision / recall / F1):
+                              precision    recall  f1-score   support
+
+            Malware droppers      1.000     1.000     1.000       594
+    Persistent brute-forcers      1.000     1.000     1.000        14
+  Post-login command runners      1.000     1.000     1.000        96
+     Pure scanners / probers      1.000     1.000     1.000        24
+   SSH credential-spray bots      1.000     1.000     1.000       632
+Telnet credential-spray bots      1.000     1.000     1.000     12678
+
+                    accuracy                          1.000     14038
+                   macro avg      1.000     1.000     1.000     14038
+                weighted avg      1.000     1.000     1.000     14038
+
+Confusion matrix (rows = true, cols = predicted):
+labels: Malware droppers | Persistent brute-forcers | Post-login command runners | Pure scanners / probers | SSH credential-spray bots | Telnet credential-spray bots
+[[  594     0     0     0     0     0]
+ [    0    14     0     0     0     0]
+ [    0     0    96     0     0     0]
+ [    0     0     0    24     0     0]
+ [    0     0     0     0   632     0]
+ [    0     0     0     0     0 12678]]
+
+Feature importance (Random Forest):
+  is_telnet      0.399
+  login_success  0.178
+  log_duration   0.157
+  log_commands   0.124
+  downloaded     0.118
+  login_attempts 0.013
+  distinct_pw    0.011
+
+Decision Tree rules (depth 4 — human-readable):
+|--- is_telnet <= 0.50
+|   |--- login_attempts <= 0.50
+|   |   |--- class: Pure scanners / probers
+|   |--- login_attempts >  0.50
+|   |   |--- login_attempts <= 2.50
+|   |   |   |--- downloaded <= 0.50
+|   |   |   |   |--- class: SSH credential-spray bots
+|   |   |   |--- downloaded >  0.50
+|   |   |   |   |--- class: Malware droppers
+|   |   |--- login_attempts >  2.50
+|   |   |   |--- class: Persistent brute-forcers
+|--- is_telnet >  0.50
+|   |--- login_success <= 0.50
+|   |   |--- distinct_pw <= 0.50
+|   |   |   |--- class: Pure scanners / probers
+|   |   |--- distinct_pw >  0.50
+|   |   |   |--- login_attempts <= 2.00
+|   |   |   |   |--- class: Telnet credential-spray bots
+|   |   |   |--- login_attempts >  2.00
+|   |   |   |   |--- class: Persistent brute-forcers
+|   |--- login_success >  0.50
+|   |   |--- log_duration <= 2.28
+|   |   |   |--- downloaded <= 0.50
+|   |   |   |   |--- class: Post-login command runners
+|   |   |   |--- downloaded >  0.50
+|   |   |   |   |--- class: Malware droppers
+|   |   |--- log_duration >  2.28
+|   |   |   |--- log_commands <= 2.07
+|   |   |   |   |--- class: Post-login command runners
+|   |   |   |--- log_commands >  2.07
+|   |   |   |   |--- class: Malware droppers

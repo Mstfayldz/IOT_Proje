@@ -1,0 +1,245 @@
+{
+  "generated": "2026-12-06T15:52:25.458327",
+  "total_sessions": 70189,
+  "k": 6,
+  "silhouette_by_k": {
+    "2": 0.909,
+    "3": 0.913,
+    "4": 0.932,
+    "5": 0.938,
+    "6": 0.945
+  },
+  "features_used": [
+    "login_attempts",
+    "distinct_pw",
+    "login_success",
+    "log_commands",
+    "downloaded",
+    "log_duration",
+    "is_telnet"
+  ],
+  "archetypes": [
+    {
+      "name": "Telnet credential-spray bots",
+      "description": "One credential on Telnet, then move on — Mirai-style mass bots.",
+      "count": 63388,
+      "pct": 90.3,
+      "metrics": {
+        "avg_login_attempts": 1.0,
+        "avg_distinct_passwords": 1.0,
+        "login_success_rate": 0.0,
+        "avg_commands": 0.0,
+        "malware_download_rate": 0.0,
+        "avg_duration_s": 0.9,
+        "telnet_share": 1.0
+      },
+      "top_ips": [
+        {
+          "ip": "59.103.104.145",
+          "sessions": 27750
+        },
+        {
+          "ip": "175.107.2.180",
+          "sessions": 19283
+        },
+        {
+          "ip": "175.107.0.157",
+          "sessions": 14954
+        },
+        {
+          "ip": "213.114.98.212",
+          "sessions": 107
+        },
+        {
+          "ip": "121.61.159.61",
+          "sessions": 107
+        }
+      ]
+    },
+    {
+      "name": "SSH credential-spray bots",
+      "description": "One credential on SSH, then move on — automated mass scanning.",
+      "count": 3158,
+      "pct": 4.5,
+      "metrics": {
+        "avg_login_attempts": 1.0,
+        "avg_distinct_passwords": 1.0,
+        "login_success_rate": 0.0,
+        "avg_commands": 0.0,
+        "malware_download_rate": 0.0,
+        "avg_duration_s": 2.2,
+        "telnet_share": 0.0
+      },
+      "top_ips": [
+        {
+          "ip": "109.160.32.36",
+          "sessions": 1197
+        },
+        {
+          "ip": "109.160.32.136",
+          "sessions": 1197
+        },
+        {
+          "ip": "77.90.185.20",
+          "sessions": 100
+        },
+        {
+          "ip": "2.57.122.150",
+          "sessions": 85
+        },
+        {
+          "ip": "203.86.122.158",
+          "sessions": 27
+        }
+      ]
+    },
+    {
+      "name": "Malware droppers",
+      "description": "Log in, run commands and pull a botnet binary — the real threat.",
+      "count": 2971,
+      "pct": 4.2,
+      "metrics": {
+        "avg_login_attempts": 1.0,
+        "avg_distinct_passwords": 1.0,
+        "login_success_rate": 1.0,
+        "avg_commands": 15.35,
+        "malware_download_rate": 0.99,
+        "avg_duration_s": 28.9,
+        "telnet_share": 1.0
+      },
+      "top_ips": [
+        {
+          "ip": "59.103.104.145",
+          "sessions": 1058
+        },
+        {
+          "ip": "175.107.2.180",
+          "sessions": 1055
+        },
+        {
+          "ip": "175.107.0.157",
+          "sessions": 785
+        },
+        {
+          "ip": "176.65.139.40",
+          "sessions": 25
+        },
+        {
+          "ip": "178.243.16.175",
+          "sessions": 3
+        }
+      ]
+    },
+    {
+      "name": "Post-login command runners",
+      "description": "Break in and run commands, but do not fetch a payload.",
+      "count": 482,
+      "pct": 0.7,
+      "metrics": {
+        "avg_login_attempts": 1.0,
+        "avg_distinct_passwords": 1.0,
+        "login_success_rate": 1.0,
+        "avg_commands": 11.13,
+        "malware_download_rate": 0.0,
+        "avg_duration_s": 3.7,
+        "telnet_share": 1.0
+      },
+      "top_ips": [
+        {
+          "ip": "175.107.0.157",
+          "sessions": 248
+        },
+        {
+          "ip": "175.107.2.180",
+          "sessions": 163
+        },
+        {
+          "ip": "59.103.104.145",
+          "sessions": 21
+        },
+        {
+          "ip": "221.156.241.83",
+          "sessions": 8
+        },
+        {
+          "ip": "220.125.218.30",
+          "sessions": 4
+        }
+      ]
+    },
+    {
+      "name": "Pure scanners / probers",
+      "description": "Connect and leave without trying any credentials — reconnaissance.",
+      "count": 120,
+      "pct": 0.2,
+      "metrics": {
+        "avg_login_attempts": 0.0,
+        "avg_distinct_passwords": 0.0,
+        "login_success_rate": 0.0,
+        "avg_commands": 0.0,
+        "malware_download_rate": 0.0,
+        "avg_duration_s": 12.6,
+        "telnet_share": 0.36
+      },
+      "top_ips": [
+        {
+          "ip": "37.120.162.199",
+          "sessions": 15
+        },
+        {
+          "ip": "175.107.0.157",
+          "sessions": 14
+        },
+        {
+          "ip": "59.103.104.145",
+          "sessions": 6
+        },
+        {
+          "ip": "186.31.78.71",
+          "sessions": 3
+        },
+        {
+          "ip": "152.32.150.26",
+          "sessions": 3
+        }
+      ]
+    },
+    {
+      "name": "Persistent brute-forcers",
+      "description": "Try several different credentials in one session.",
+      "count": 70,
+      "pct": 0.1,
+      "metrics": {
+        "avg_login_attempts": 3.21,
+        "avg_distinct_passwords": 3.21,
+        "login_success_rate": 0.0,
+        "avg_commands": 0.0,
+        "malware_download_rate": 0.0,
+        "avg_duration_s": 21.6,
+        "telnet_share": 0.59
+      },
+      "top_ips": [
+        {
+          "ip": "2.57.121.25",
+          "sessions": 14
+        },
+        {
+          "ip": "169.211.128.234",
+          "sessions": 10
+        },
+        {
+          "ip": "112.168.171.175",
+          "sessions": 10
+        },
+        {
+          "ip": "14.47.200.242",
+          "sessions": 10
+        },
+        {
+          "ip": "175.195.238.137",
+          "sessions": 10
+        }
+      ]
+    }
+  ]
+}
